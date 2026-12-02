@@ -21,9 +21,11 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Start bot
-        env:
-          BOT_TOKEN: ${{ secrets.BOTTOKEN12 }}
-          OWNER_ID: ${{ secrets.OWNERID }}
-          CHANNEL_ID: ${{ secrets.CHANNEL_D }}
-          CHANNEL_URL: ${{ secrets.CHANNELURL }}
+       run: python main.py
+     env:
+      BOT_TOKEN: \${{ secrets.BOT_TOKEN }}
+      OWNER_ID: \${{ secrets.OWNER_ID }}
+      CHANNEL_ID: \${{ secrets.CHANNEL_ID }}
+      CHANNEL_URL: \${{ secrets.CHANNEL_URL }}
+
         run: python main.py
