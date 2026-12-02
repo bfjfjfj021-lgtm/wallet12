@@ -1,0 +1,10 @@
+name: 'main.py'
+description: 'Краткое описание'
+runs:
+  using: 'node24'          # <-- Сюда вставляется runs.using
+  main: 'main.js'          # <-- Сюда вставляется runs.main
+  pre: 'pre.js'            # <-- Сюда вставляется runs.pre (если нужно)
+inputs:
+  my-input:
+    description: 'Пример входного параметра'
+    required: true
