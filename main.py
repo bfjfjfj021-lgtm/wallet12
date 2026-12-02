@@ -17,11 +17,21 @@ from telegram.ext import (
 )  
   
 # ===== НАСТРОЙКИ =====  
+import os
+
+bot_token = os.getenv("BOTTOKEN12")
+owner_id = os.getenv("OWNERID")
+channel_id = os.getenv("CHANNELID")
+channel_url = os.getenv("CHANNELURL")
+
+if not all([bot_token, owner_id, channel_id, channel_url]):
+    missing = []
+    if not bot_token: missing.append("BOTTOKEN12")
+    if not owner_id: missing.append("OWNERID")
+    if not channel_id: missing.append("CHANNELID")
+    if not channel_url: missing.append("CHANNELURL")
+    raise RuntimeError(f"Заполни переменные: {', '.join(missing)}")
   
-BOT_TOKEN = os.getenv("BOTTOKEN12")  
-OWNER_ID = int(os.getenv("OWNERID", "0"))  
-CHANNEL_ID = os.getenv("CHANNELID")  
-CHANNEL_URL = os.getenv("CHANNELURL")  
   
 logging.basicConfig(level=logging.INFO)  
 logger = logging.getLogger(__name__)  
