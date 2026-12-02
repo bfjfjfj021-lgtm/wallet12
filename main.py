@@ -18,10 +18,10 @@ from telegram.ext import (
   
 # ===== НАСТРОЙКИ =====  
   
-BOT_TOKEN = os.getenv("BOT_TOKEN")  
-OWNER_ID = int(os.getenv("OWNER_ID", "0"))  
-CHANNEL_ID = os.getenv("CHANNEL_ID")  
-CHANNEL_URL = os.getenv("CHANNEL_URL")  
+BOT_TOKEN = os.getenv("BOTTOKEN12")  
+OWNER_ID = int(os.getenv("OWNERID", "0"))  
+CHANNEL_ID = os.getenv("CHANNELID")  
+CHANNEL_URL = os.getenv("CHANNELURL")  
   
 logging.basicConfig(level=logging.INFO)  
 logger = logging.getLogger(__name__)  
