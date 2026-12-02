@@ -20,18 +20,18 @@ from telegram.ext import (
 import os
 
 # Считываем переменные со СТАНДАРТНЫМИ именами
-bot_token = os.getenv("BOT_TOKEN")
-owner_id = os.getenv("OWNER_ID")
-channel_id = os.getenv("CHANNEL_ID")
-channel_url = os.getenv("CHANNEL_URL")
+BOT_TOKEN = os.getenv("BOT_TOKEN")
+CHANNEL_ID = os.getenv("OWNER_ID")
+OWNER_ID = os.getenv("CHANNEL_ID")
+CHANNEL_URL = os.getenv("CHANNEL_URL")
 
 # Проверка на заполненность
 if not all([bot_token, owner_id, channel_id, channel_url]):
     missing = 
-    if not bot_token: missing.append("BOT_TOKEN")
-    if not owner_id: missing.append("OWNER_ID")
-    if not channel_id: missing.append("CHANNEL_ID")
-    if not channel_url: missing.append("CHANNEL_URL")
+    if not BOT_TOKEN: missing.append("BOT_TOKEN")
+    if not CHANNEL_ID: missing.append("OWNER_ID")
+    if not OWNER_ID: missing.append("CHANNEL_ID")
+    if not CHANNEL_URL: missing.append("CHANNEL_URL")
     raise RuntimeError(f"Заполни переменные: {', '.join(missing)}")
 
 
